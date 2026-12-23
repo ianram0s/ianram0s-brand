@@ -1,0 +1,42 @@
+/* A4 documents: dark cut cover, light pages. Print with scripts/render.py pdf. */
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+html { background: #777; }
+body { margin: 0; font: 400 12.5pt/1.5 var(--i0-font-sans); color: var(--i0-text); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 210mm; height: 297mm; margin: 24px auto; padding: 17mm 19mm 14mm; overflow: hidden; display: flex; flex-direction: column; background: var(--i0-bg); color: var(--i0-text); break-after: page; }
+.page:last-child { break-after: auto; }
+@media print { html { background: none; } .page { margin: 0; } }
+
+.cover { padding: 19mm; background: var(--i0-bg) url("../assets/cut/cut-a4.svg") 0 0 / 100% 100% no-repeat; }
+.cover .logo { height: 9mm; align-self: flex-start; }
+.cover h1 { margin: 16mm 0 5mm; font-size: 78pt; font-weight: 600; line-height: 1; letter-spacing: var(--i0-tracking-display); }
+.cover p { margin: 0; font: 400 13.5pt/1.6 var(--i0-font-mono); color: var(--i0-text-muted); }
+
+.head, .foot { display: flex; justify-content: space-between; align-items: center; font: 400 10pt/1.4 var(--i0-font-mono); color: var(--i0-text-muted); }
+.head img { height: 7.5mm; }
+.foot { margin-top: auto; padding-top: 4.5mm; border-top: 1px solid var(--i0-line); }
+h2 { margin: 16mm 0 6mm; font-size: 40pt; font-weight: 600; line-height: 1.05; letter-spacing: var(--i0-tracking-display); }
+h3 { margin: 9mm 0 3mm; font-size: 18pt; font-weight: 600; line-height: 1.2; letter-spacing: var(--i0-tracking-heading); }
+.page p { max-width: 152mm; text-wrap: pretty; }
+.page:not(.cover) p { margin: 0 0 3.5mm; }
+ul, ol { margin: 0; padding-left: 6mm; }
+li { margin-bottom: 1.8mm; padding-left: 1.5mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; }
+
+table { width: 100%; border-collapse: collapse; margin: 4mm 0; }
+th, td { padding: 3.6mm 0; text-align: left; vertical-align: top; font-weight: 400; border-bottom: 1px solid var(--i0-line); }
+th + th, th + td, td + td { padding-left: 5mm; }
+thead th { padding: 2.6mm 0; font: 400 10.5pt/1.4 var(--i0-font-mono); color: var(--i0-text-muted); border-bottom-color: var(--i0-text); }
+thead th + th { padding-left: 5mm; }
+tfoot th, tfoot td { font-weight: 600; border-top: 2px solid var(--i0-text); border-bottom: 0; }
+.num { text-align: right; white-space: nowrap; }
+td small { display: block; font-size: 10.5pt; color: var(--i0-text-muted); }
+th small { display: block; font-size: 10.5pt; color: var(--i0-text-muted); }
+
+.sign { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; margin-top: 20mm; }
+.sign div { border-top: 1px solid var(--i0-text); padding-top: 3mm; line-height: 1.45; }
+.sign small { color: var(--i0-text-muted); font-size: 11pt; }
+
+/* Everything still to fill in is a <mark>. Replace the whole tag, so none reaches a client by mistake. */
+mark { background: var(--i0-accent-soft); color: inherit; padding: 0 .15em; border-radius: 3px; }
+.cover mark { color: var(--i0-text); }

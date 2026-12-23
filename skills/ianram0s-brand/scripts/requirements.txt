@@ -1,0 +1,5 @@
+fonttools
+brotli
+skia-pathops
+uharfbuzz
+pillow

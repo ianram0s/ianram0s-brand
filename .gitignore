@@ -1,0 +1,7 @@
+# working notes and rejected directions stay local
+/exploration/
+/STATUS.md
+
+__pycache__/
+.venv/
+.DS_Store

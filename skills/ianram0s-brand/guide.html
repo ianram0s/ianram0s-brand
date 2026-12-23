@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>ianram0s brand guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens/tokens.css">
+<style>
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--i0-bg); color: var(--i0-text); font: 400 1.0625rem/1.5 var(--i0-font-sans); overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--i0-accent); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h1 { font-size: var(--i0-text-4xl); line-height: 1; letter-spacing: var(--i0-tracking-display); }
+h2 { font-size: var(--i0-text-3xl); line-height: 1.02; letter-spacing: var(--i0-tracking-display); }
+h3 { font-size: 1.3125rem; line-height: 1.2; letter-spacing: var(--i0-tracking-heading); }
+p { text-wrap: pretty; max-width: 62ch; }
+code, .mono { font-family: var(--i0-font-mono); font-size: .9375em; }
+code { overflow-wrap: anywhere; }
+.muted { color: var(--i0-text-muted); }
+
+section { background: var(--i0-bg); color: var(--i0-text); padding: clamp(64px, 9vw, 128px) 0; }
+.wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.intro { display: grid; gap: 20px; margin-bottom: clamp(32px, 5vw, 64px); }
+.intro p { font-size: 1.1875rem; color: var(--i0-text-muted); max-width: 56ch; }
+
+/* first screen: the cut cover */
+.hero { position: relative; padding: 0; height: min(88vh, 56.25vw); min-height: 560px; overflow: hidden; }
+.hero picture, .hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero picture img { object-fit: cover; object-position: right center; }
+.hero .wrap { position: relative; height: 100%; padding: clamp(28px, 4vw, 52px) 0; display: flex; flex-direction: column; justify-content: space-between; }
+.hero .logo { height: clamp(26px, 2.6vw, 36px); align-self: flex-start; }
+.hero p { margin-top: 20px; font-size: 1.1875rem; max-width: 30ch; color: var(--i0-text-muted); }
+@media (max-aspect-ratio: 11/10) {
+  .hero { height: auto; min-height: 0; aspect-ratio: 794 / 1123; max-height: none; }
+  .hero .wrap { justify-content: flex-start; gap: clamp(28px, 8vw, 72px); }
+  .hero h1 { font-size: clamp(2.75rem, 13vw, 6rem); }
+  .hero p { margin-top: 12px; font-size: clamp(1rem, 2.6vw, 1.375rem); }
+}
+nav { position: sticky; top: 0; z-index: 5; background: var(--i0-bg); border-bottom: 1px solid var(--i0-line); }
+nav .wrap { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; }
+nav a { flex: none; padding: 15px 0; font-size: .9375rem; text-decoration: none; color: var(--i0-text-muted); }
+nav a:hover { color: var(--i0-text); }
+
+.mark { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+.mark > img { width: 100%; }
+.points { display: grid; gap: 28px; }
+.points p { color: var(--i0-text-muted); margin-top: 6px; }
+
+/* versions */
+.versions { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px 16px; }
+.v { margin: 0 0 22px; grid-column: span 2; grid-row: span 2; display: grid; grid-template-rows: subgrid; }
+.v.wide { grid-column: span 4; }
+.v.half { grid-column: span 3; }
+.field { display: grid; place-items: center; min-height: 280px; padding: 32px; border-radius: var(--i0-radius-lg); background: var(--i0-surface); overflow: hidden; }
+.paper { background: #f5f6f6; }
+.ember { background: var(--i0-brand-ember); }
+figcaption { font-size: .9375rem; line-height: 1.45; color: var(--i0-text-muted); }
+figcaption b { display: block; font-weight: 600; color: var(--i0-text); font-size: 1.0625rem; }
+
+/* space and size */
+.space { display: grid; grid-template-columns: 1fr 1.9fr; gap: 16px; }
+.sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--i0-line); }
+.sizes div { display: grid; grid-template-rows: 72px auto; align-content: start; align-items: end; justify-items: start; gap: 14px; }
+.sizes p { align-self: start; font-size: .9375rem; line-height: 1.45; color: var(--i0-text-muted); }
+
+/* color */
+.palette { display: grid; grid-template-columns: 2.2fr 1.5fr 1fr 1fr 1fr; min-height: 380px; border: 1px solid var(--i0-line); }
+.palette button { all: unset; box-sizing: border-box; cursor: pointer; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; line-height: 1.4; }
+.palette button:focus-visible { outline: 3px solid var(--i0-accent); outline-offset: -6px; }
+.palette b { font-weight: 600; font-size: 1.3125rem; letter-spacing: -.02em; }
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 5vw, 72px); margin-top: 48px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; font-weight: 400; padding: 12px 0; border-bottom: 1px solid var(--i0-line); vertical-align: middle; }
+td + td, th + td, th + th { padding-left: 16px; }
+.r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; padding: 5px 12px; border-radius: 4px; border: 1px solid var(--i0-line); font-size: .9375rem; white-space: nowrap; }
+
+/* type */
+.specimen { font-size: clamp(3.5rem, 15.5vw, 13.5rem); font-weight: 600; line-height: .95; letter-spacing: -.045em; margin-left: -.05em; }
+.scale { margin-top: clamp(40px, 6vw, 80px); }
+.scale div { display: grid; grid-template-columns: 210px 1fr; gap: 24px; align-items: baseline; padding: 20px 0; border-top: 1px solid var(--i0-line); }
+.scale small { font: 400 .875rem/1.45 var(--i0-font-mono); color: var(--i0-text-muted); }
+
+/* the cut */
+#cut { background: var(--i0-brand-ember); color: var(--i0-brand-void); }
+#cut .intro p { color: inherit; }
+.cuts { display: grid; grid-template-columns: 1.905fr 1fr; gap: 16px; }
+.cuts img { width: 100%; border: 6px solid var(--i0-brand-void); }
+.cuts .full { grid-column: 1 / -1; }
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
+.rules p { margin-top: 6px; }
+
+/* interface */
+.ui { display: grid; grid-template-columns: 1fr 1fr; }
+.panel { background: var(--i0-bg); color: var(--i0-text); padding: clamp(28px, 5vw, 72px) max(20px, 50vw - 620px) clamp(48px, 6vw, 88px); display: grid; gap: 28px; align-content: start; }
+.panel + .panel { padding-left: clamp(28px, 5vw, 72px); }
+.panel:first-child { padding-right: clamp(28px, 5vw, 72px); }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { font: 600 1rem/1 var(--i0-font-sans); min-height: 46px; padding: 0 20px; border-radius: var(--i0-radius-md); border: 1px solid transparent; cursor: pointer; background: var(--i0-accent-fill); color: var(--i0-on-accent); transition: background var(--i0-duration-fast) var(--i0-ease); }
+.btn:hover { background: var(--i0-accent-fill-hover); }
+.btn.line { background: transparent; color: var(--i0-text); border-color: var(--i0-field-line); }
+.btn.line:hover { background: var(--i0-surface-raised); }
+label { display: grid; gap: 8px; font-size: .9375rem; }
+input { font: 400 1rem/1.4 var(--i0-font-sans); height: 46px; padding: 0 14px; border-radius: var(--i0-radius-md); border: 1px solid var(--i0-field-line); background: var(--i0-surface); color: var(--i0-text); width: 100%; }
+input::placeholder { color: var(--i0-text-muted); opacity: 1; }
+.card { background: var(--i0-surface); border: 1px solid var(--i0-line); border-radius: var(--i0-radius-lg); padding: 22px; }
+.card p { margin-top: 8px; color: var(--i0-text-muted); }
+.status { display: grid; gap: 10px; font-size: .9375rem; }
+.status span { display: flex; align-items: center; gap: 10px; }
+.status span::before { content: ""; width: 9px; height: 9px; background: currentColor; flex: none; }
+pre { margin: 0; padding: 18px 20px; overflow-x: auto; font: 400 .9375rem/1.6 var(--i0-font-mono); background: var(--i0-surface); border: 1px solid var(--i0-line); border-radius: var(--i0-radius-lg); }
+
+/* documents */
+.docs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.docs img { width: 100%; border: 1px solid var(--i0-line); }
+
+/* don't */
+.dont { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 16px; }
+.dont figure { margin: 0 0 24px; display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.dont .field { min-height: 210px; }
+.dont .field img { width: 130px; }
+
+.voice { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(24px, 5vw, 72px); }
+.voice blockquote { margin: 0; font-size: 1.75rem; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+.voice p { margin-top: 14px; color: var(--i0-text-muted); }
+
+footer { background: var(--i0-bg); border-top: 1px solid var(--i0-line); padding: 36px 0; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+
+@media (max-width: 900px) {
+  .mark, .space, .ui, .pairs { grid-template-columns: 1fr; }
+  .versions .v, .versions .v.wide, .versions .v.half { grid-column: span 6; }
+  .field { min-height: 220px; }
+  .panel + .panel, .panel:first-child { padding-inline: 20px; }
+  .palette { grid-template-columns: 1fr 1fr; }
+  .palette button { min-height: 150px; }
+  .palette button:first-child { grid-column: 1 / -1; min-height: 200px; }
+  .rules, .voice { grid-template-columns: 1fr; }
+  .dont { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .sizes { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+  .scale div { grid-template-columns: 1fr; gap: 8px; }
+  .cuts, .docs { grid-template-columns: 1fr; }
+  .dont .field { min-height: 160px; padding: 16px; }
+  .dont .field img { width: 100px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <picture>
+    <source media="(max-aspect-ratio: 11/10)" srcset="assets/cut/cut-a4.svg">
+    <img src="assets/cut/cut-16x9.svg" alt="">
+  </picture>
+  <div class="wrap">
+    <img class="logo" src="assets/logo/ianram0s-on-dark.svg" alt="ianram0s">
+    <div>
+      <h1>Brand guide</h1>
+      <p>The mark, the colors, the type and the one cut that ties them together.</p>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#mark">Mark</a><a href="#versions">Versions</a><a href="#size">Space and size</a><a href="#color">Color</a><a href="#type">Type</a><a href="#cut">The cut</a><a href="#interface">Interface</a><a href="#documents">Documents</a><a href="#avoid">Avoid</a><a href="#voice">Voice</a>
+</div></nav>
+
+<main>
+<section id="mark"><div class="wrap mark">
+  <img src="assets/guide/construction.svg" alt="The i0 symbol with guide lines showing that the arm of the 1 and the cut of the 0 share one angle">
+  <div>
+    <h2>One mark, read two ways</h2>
+    <div class="points" style="margin-top:36px">
+      <div><h3>It reads i0, and it reads 10</h3><p>The body is a 1. The square dot above it turns the 1 into the i of Ian.</p></div>
+      <div><h3>The zero is slashed</h3><p>Code fonts slash the zero so nobody mistakes it for an O. Here the slash cuts all the way through and the two halves slide apart.</p></div>
+      <div><h3>One angle, 58°</h3><p>The arm of the 1 and the cut of the 0 are parallel. Every diagonal in the brand uses this same angle.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="versions" style="padding-top:0"><div class="wrap">
+  <div class="intro"><h2>Which version to use</h2><p>Use the name wherever there is room for it. Use the symbol where there is not, or where the name is already on screen.</p></div>
+  <div class="versions">
+    <figure class="v wide"><div class="field"><img src="assets/logo/ianram0s-on-dark.svg" alt="ianram0s" style="width:min(520px,86%)"></div><figcaption><b>Name</b>The main logo: site header, document header, covers. The web address is written ianram0s.dev in text, never in the logo.</figcaption></figure>
+    <figure class="v"><div class="field ember"><img src="assets/symbol/i0-black.svg" alt="i0" style="width:170px"></div><figcaption><b>Symbol</b>App icon, avatar, favicon, stamps.</figcaption></figure>
+    <figure class="v half"><div class="field paper"><img src="assets/lockup/ian-ramos-horizontal-on-light.svg" alt="i0 Ian Ramos" style="width:min(400px,86%)"></div><figcaption><b>Symbol with Ian Ramos</b>When the person matters more than the handle: contracts, email signature, talks.</figcaption></figure>
+    <figure class="v half"><div class="field"><img src="assets/lockup/ian-ramos-stacked-on-dark.svg" alt="i0 Ian Ramos" style="width:min(250px,60%)"></div><figcaption><b>Stacked</b>For square and narrow spaces.</figcaption></figure>
+    <figure class="v wide"><div class="field"><img src="assets/special/ianram0s-dotted-1-on-dark.svg" alt="ianram0s with a dotted 1" style="width:min(520px,86%)"></div><figcaption><b>Special: name with the dotted 1</b>Kept for one-off pieces such as a launch, a sticker or a shirt. It never replaces the main name, and the two never appear together.</figcaption></figure>
+    <figure class="v"><div class="field paper"><img src="assets/symbol/i0-black.svg" alt="i0" style="width:170px"></div><figcaption><b>One color</b>Black or white only, for engraving, stamps and single-ink print.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="size" style="padding-top:0"><div class="wrap">
+  <div class="intro"><h2>Space and size</h2><p>Keep two dots of free space on every side. The dot is the one on the logo you are placing.</p></div>
+  <div class="space">
+    <div class="field"><img src="assets/guide/clear-space-symbol.svg" alt="Symbol with two dots of free space on each side" style="width:min(300px,100%)"></div>
+    <div class="field"><img src="assets/guide/clear-space-name.svg" alt="Name with two dots of free space on each side" style="width:min(620px,100%)"></div>
+  </div>
+  <div class="sizes">
+    <div><img src="assets/symbol/i0-on-dark.svg" alt="" style="width:64px"><p>64 px<br>Full symbol</p></div>
+    <div><img src="assets/symbol/i0-on-dark.svg" alt="" style="width:32px"><p>32 px<br>Smallest full symbol</p></div>
+    <div><img src="assets/symbol/i0-small-on-dark.svg" alt="" style="width:18px"><p>16 to 31 px<br>Small symbol: no arm, wider gaps</p></div>
+    <div><img src="assets/logo/ianram0s-on-dark.svg" alt="" style="width:88px"><p>88 px, or 22 mm<br>Smallest name</p></div>
+  </div>
+</div></section>
+
+<section id="color" style="padding-top:0"><div class="wrap">
+  <div class="intro"><h2>Mostly dark, one warm signal</h2><p>Void and Frost do the work. Ember marks one thing per view: the action, the active state or the cut. Select a color to copy it.</p></div>
+  <div class="palette">
+    <button data-c="#0B0C0E" style="background:#0b0c0e;color:#f3f4f4"><b>Void</b><span class="mono">#0B0C0E</span></button>
+    <button data-c="#FF5C2E" style="background:#ff5c2e;color:#0b0c0e"><b>Ember</b><span class="mono">#FF5C2E</span></button>
+    <button data-c="#15171A" style="background:#15171a;color:#f3f4f4"><b>Slate</b><span class="mono">#15171A</span></button>
+    <button data-c="#F3F4F4" style="background:#f3f4f4;color:#0b0c0e"><b>Frost</b><span class="mono">#F3F4F4</span></button>
+    <button data-c="#9A9EA3" style="background:#9a9ea3;color:#0b0c0e"><b>Ash</b><span class="mono">#9A9EA3</span></button>
+  </div>
+  <div class="pairs">
+    <table>
+      <thead><tr><th>On dark</th><th class="r muted">Contrast</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip" style="background:#0b0c0e;color:#f3f4f4">Text</span></td><td class="r mono">17.8</td></tr>
+        <tr><td><span class="chip" style="background:#0b0c0e;color:#9a9ea3">Secondary text</span></td><td class="r mono">7.3</td></tr>
+        <tr><td><span class="chip" style="background:#0b0c0e;color:#ff5c2e">Ember text</span></td><td class="r mono">6.4</td></tr>
+        <tr><td><span class="chip" style="background:#ff5c2e;color:#0b0c0e">Void on Ember</span></td><td class="r mono">6.4</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>On paper <span class="mono muted">#F5F6F6</span></th><th class="r muted">Contrast</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip" style="background:#f5f6f6;color:#0b0c0e">Text</span></td><td class="r mono">18.1</td></tr>
+        <tr><td><span class="chip" style="background:#f5f6f6;color:#5b6066">Secondary text #5B6066</span></td><td class="r mono">5.9</td></tr>
+        <tr><td><span class="chip" style="background:#f5f6f6;color:#c2370b">Accent text #C2370B</span></td><td class="r mono">5.0</td></tr>
+        <tr><td><span class="chip" style="background:#f5f6f6;color:#eb430f">Logo accent #EB430F, never text</span></td><td class="r mono">3.6</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section id="type" data-theme="light"><div class="wrap">
+  <div class="specimen">Host Grotesk</div>
+  <p style="margin-top:28px;font-size:1.3125rem;line-height:1.4">Host Grotesk sets everything people read. <span class="mono">DM Mono</span> sets what machines read: code, numbers in tables, dates, file names.</p>
+  <div class="scale">
+    <div><small>Title, 600<br>44 to 92 px, tracking -0.035em</small><span style="font-size:clamp(2.5rem,6vw,5.25rem);font-weight:600;line-height:1;letter-spacing:-.035em">Built to keep running</span></div>
+    <div><small>Heading, 600<br>28 to 60 px, tracking -0.035em</small><span style="font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:600;line-height:1.05;letter-spacing:-.035em">Agents, integrations and the systems around them</span></div>
+    <div><small>Subheading, 600<br>21 px, tracking -0.02em</small><span style="font-size:1.3125rem;font-weight:600;line-height:1.2;letter-spacing:-.02em">What you receive at each step</span></div>
+    <div><small>Body, 400<br>17 px, line height 1.5</small><span style="max-width:62ch">I’m Ian Ramos, a software engineer. I design, build and run AI agents and the software around them.</span></div>
+    <div><small>Data, DM Mono 400<br>15 px</small><span class="mono">2026-12-23 &nbsp; 58° &nbsp; 0123456789 &nbsp; contact@ianram0s.dev</span></div>
+  </div>
+</div></section>
+
+<section id="cut"><div class="wrap">
+  <div class="intro"><h2>The cut</h2><p>On covers the slash leaves the zero and cuts the whole page. It is the brand’s loudest move, so it appears once per piece.</p></div>
+  <div class="cuts">
+    <img src="assets/social/og-image.svg" alt="Link preview image cut along the zero">
+    <img src="assets/cut/cut-square.svg" alt="Square post cut along the zero" style="height:100%;object-fit:cover">
+    <img class="full" src="assets/social/linkedin-banner.svg" alt="LinkedIn banner cut along the zero">
+  </div>
+  <div class="rules">
+    <div><h3>Always 58°</h3><p>It rises from left to right and passes through the center of the zero.</p></div>
+    <div><h3>Void left, Ember right</h3><p>Text goes on the Void side. Nothing is set on top of the cut.</p></div>
+    <div><h3>Covers only</h3><p>Site opening, proposal cover, social images. Inside pages stay plain.</p></div>
+  </div>
+</div></section>
+
+<section id="interface" style="padding-bottom:0"><div class="wrap intro"><h2>Interface</h2><p>Dark is the default. The light theme is the same system, with a darker accent for text. Both come from the same tokens.</p></div>
+  <div class="ui" id="ui"></div>
+</section>
+
+<section id="documents" data-theme="light"><div class="wrap">
+  <div class="intro"><h2>Documents are light inside</h2><p>A dark cover, then paper pages that are easy to read and to print. The proposal comes in English and Portuguese. Highlighted text is what you fill in.</p></div>
+  <div class="docs">
+    <img src="assets/guide/proposal-cover.png" alt="Proposal cover">
+    <img src="assets/guide/proposal-scope.png" alt="Proposal page with scope and price">
+    <img src="assets/guide/proposal-schedule.png" alt="Proposal page with schedule and approval">
+  </div>
+</div></section>
+
+<section id="avoid"><div class="wrap">
+  <div class="intro"><h2>What breaks it</h2></div>
+  <div class="dont">
+    <figure><div class="field"><img src="assets/symbol/i0-on-dark.svg" alt="" style="transform:rotate(-14deg)"></div><figcaption>Tilting it. The cut stops being 58°.</figcaption></figure>
+    <figure><div class="field"><img src="assets/symbol/i0-on-dark.svg" alt="" style="transform:scaleX(1.5)"></div><figcaption>Stretching it.</figcaption></figure>
+    <figure><div class="field"><img src="assets/symbol/i0-on-dark.svg" alt="" style="filter:hue-rotate(210deg)"></div><figcaption>Changing the accent color.</figcaption></figure>
+    <figure><div class="field ember"><img src="assets/symbol/i0-on-dark.svg" alt=""></div><figcaption>Using the two-color version on Ember, where half of it disappears. Use black.</figcaption></figure>
+    <figure><div class="field"><span style="font-size:clamp(1.125rem,4.6vw,2rem);font-weight:600;letter-spacing:-.03em">ianram0s.dev</span></div><figcaption>Typing the logo in a font, or adding .dev to it.</figcaption></figure>
+    <figure><div class="field" style="background:linear-gradient(120deg,#6b7f3a,#d9c58b 45%,#4a6fa5)"><img src="assets/symbol/i0-on-dark.svg" alt=""></div><figcaption>Placing it on a busy or mid-tone background.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="voice" style="padding-top:0"><div class="wrap">
+  <div class="intro"><h2>How it speaks</h2><p>First person, short and concrete. Say what the system does and what changes for the client. If a sentence would fit any other developer’s site, cut it.</p></div>
+  <div class="voice">
+    <div><blockquote>AI agents that hold up in production</blockquote><p>Says what is built and the standard it is held to.</p></div>
+    <div lang="pt-BR"><blockquote>Agentes de IA que aguentam o dia a dia</blockquote><p lang="en">Portuguese is written as Portuguese, not translated word for word.</p></div>
+    <div><blockquote>I design, build and run AI agents and the software around them.</blockquote><p>“I”, not “we”. One person answers for the work.</p></div>
+    <div><blockquote style="text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--i0-accent);font-weight:400">Unlocking the power of AI</blockquote><p>No hype, no buzzwords, nothing that can’t be checked.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="assets/lockup/ian-ramos-horizontal-on-dark.svg" alt="Ian Ramos" style="height:34px">
+  <span class="mono muted">contact@ianram0s.dev</span>
+</div></footer>
+
+<script>
+{
+  const panel = theme => `<div class="panel" data-theme="${theme}">
+    <h3>${theme === 'dark' ? 'Dark' : 'Light'}</h3>
+    <div class="btns"><button class="btn" type="button">Start a project</button><button class="btn line" type="button">See the work</button></div>
+    <label for="mail-${theme}">Work email<input id="mail-${theme}" type="email" autocomplete="off" placeholder="name@company.com"></label>
+    <div class="card"><h3>Appointment agent</h3><p>Answers, checks the calendar and books, with a person one message away.</p></div>
+    <div class="status"><span style="color:var(--i0-success)">Running</span><span style="color:var(--i0-warning)">Slow responses</span><span style="color:var(--i0-danger)">Stopped</span><span style="color:var(--i0-info)">Update available</span></div>
+    <pre><span class="muted"># tokens/tokens.css</span>\nbackground: var(--i0-bg);\ncolor: var(--i0-accent);</pre>
+  </div>`;
+  document.getElementById('ui').innerHTML = panel('dark') + panel('light');
+
+  for (const b of document.querySelectorAll('.palette button')) {
+    const code = b.querySelector('.mono');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Copy ${b.querySelector('b').textContent} ${b.dataset.c}`);
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.c); code.textContent = 'Copied'; }
+      catch { code.textContent = b.dataset.c; }
+      setTimeout(() => { code.textContent = b.dataset.c; }, 1200);
+    });
+  }
+}
+</script>
+</body>
+</html>
