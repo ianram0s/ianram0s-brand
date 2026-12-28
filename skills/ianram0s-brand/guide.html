@@ -58,6 +58,10 @@ nav a:hover { color: var(--i0-text); }
 .v.half { grid-column: span 3; }
 .field { display: grid; place-items: center; min-height: 280px; padding: 32px; border-radius: var(--i0-radius-lg); background: var(--i0-surface); overflow: hidden; }
 .paper { background: #f5f6f6; }
+.icons { grid-auto-flow: column; grid-auto-columns: min(148px, 26%); gap: clamp(16px, 4vw, 44px); justify-content: center; }
+.icons > * { width: 100%; aspect-ratio: 1; border-radius: 22%; }
+.icons picture { display: grid; place-items: center; border: 1px solid var(--i0-line); }
+.icons picture img { width: 52%; }
 .ember { background: var(--i0-brand-ember); }
 figcaption { font-size: .9375rem; line-height: 1.45; color: var(--i0-text-muted); }
 figcaption b { display: block; font-weight: 600; color: var(--i0-text); font-size: 1.0625rem; }
@@ -179,7 +183,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
   <div>
     <h2>One mark, read two ways</h2>
     <div class="points" style="margin-top:36px">
-      <div><h3>It reads i0, and it reads 10</h3><p>The body is a 1. The square dot above it turns the 1 into the i of Ian.</p></div>
+      <div><h3>It reads 10, and it reads i0</h3><p>The body is a 1. The square dot above it turns the 1 into the i of Ian. The name starts with the same 1.</p></div>
       <div><h3>The zero is slashed</h3><p>Code fonts slash the zero so nobody mistakes it for an O. Here the slash cuts all the way through and the two halves slide apart.</p></div>
       <div><h3>One angle, 58°</h3><p>The arm of the 1 and the cut of the 0 are parallel. Every diagonal in the brand uses this same angle.</p></div>
     </div>
@@ -190,10 +194,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
   <div class="intro"><h2>Which version to use</h2><p>Use the name wherever there is room for it. Use the symbol where there is not, or where the name is already on screen.</p></div>
   <div class="versions">
     <figure class="v wide"><div class="field"><img src="assets/logo/ianram0s-on-dark.svg" alt="ianram0s" style="width:min(520px,86%)"></div><figcaption><b>Name</b>The main logo: site header, document header, covers. The web address is written ianram0s.dev in text, never in the logo.</figcaption></figure>
-    <figure class="v"><div class="field ember"><img src="assets/symbol/i0-black.svg" alt="i0" style="width:170px"></div><figcaption><b>Symbol</b>App icon, avatar, favicon, stamps.</figcaption></figure>
+    <figure class="v"><div class="field ember"><img src="assets/symbol/i0-black.svg" alt="i0" style="width:170px"></div><figcaption><b>Symbol</b>The 10: avatar, stamps, and wherever the name doesn’t fit.</figcaption></figure>
     <figure class="v half"><div class="field paper"><img src="assets/lockup/ian-ramos-horizontal-on-light.svg" alt="i0 Ian Ramos" style="width:min(400px,86%)"></div><figcaption><b>Symbol with Ian Ramos</b>When the person matters more than the handle: contracts, email signature, talks.</figcaption></figure>
     <figure class="v half"><div class="field"><img src="assets/lockup/ian-ramos-stacked-on-dark.svg" alt="i0 Ian Ramos" style="width:min(250px,60%)"></div><figcaption><b>Stacked</b>For square and narrow spaces.</figcaption></figure>
-    <figure class="v wide"><div class="field"><img src="assets/special/ianram0s-dotted-1-on-dark.svg" alt="ianram0s with a dotted 1" style="width:min(520px,86%)"></div><figcaption><b>Special: name with the dotted 1</b>Kept for one-off pieces such as a launch, a sticker or a shirt. It never replaces the main name, and the two never appear together.</figcaption></figure>
+    <figure class="v wide"><div class="field icons"><img src="assets/icons/app-icon.svg" alt="Phone icon: the 10 on the cut page"><picture><img src="assets/symbol/i0-on-dark.svg" alt="Tab icon on a dark browser"></picture><picture class="paper"><img src="assets/symbol/i0-on-light.svg" alt="Tab icon on a light browser"></picture></div><figcaption><b>Icons</b>Phones and apps get the 10 on the cut page. The browser tab gets it without a background, and its ink follows the browser’s theme.</figcaption></figure>
     <figure class="v"><div class="field paper"><img src="assets/symbol/i0-black.svg" alt="i0" style="width:170px"></div><figcaption><b>One color</b>Black or white only, for engraving, stamps and single-ink print.</figcaption></figure>
   </div>
 </div></section>
@@ -205,9 +209,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
     <div class="field"><img src="assets/guide/clear-space-name.svg" alt="Name with two dots of free space on each side" style="width:min(620px,100%)"></div>
   </div>
   <div class="sizes">
-    <div><img src="assets/symbol/i0-on-dark.svg" alt="" style="width:64px"><p>64 px<br>Full symbol</p></div>
-    <div><img src="assets/symbol/i0-on-dark.svg" alt="" style="width:32px"><p>32 px<br>Smallest full symbol</p></div>
-    <div><img src="assets/symbol/i0-small-on-dark.svg" alt="" style="width:18px"><p>16 to 31 px<br>Small symbol: no arm, wider gaps</p></div>
+    <div><img src="assets/symbol/i0-on-dark.svg" alt="" style="width:64px"><p>64 px<br>Symbol</p></div>
+    <div><img src="assets/symbol/i0-on-dark.svg" alt="" style="width:32px"><p>32 px<br>Same drawing</p></div>
+    <div><img src="assets/symbol/i0-on-dark.svg" alt="" style="width:16px"><p>16 px<br>Smallest symbol, for browser tabs</p></div>
     <div><img src="assets/logo/ianram0s-on-dark.svg" alt="" style="width:88px"><p>88 px, or 22 mm<br>Smallest name</p></div>
   </div>
 </div></section>
@@ -265,7 +269,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: 
   <div class="rules">
     <div><h3>Always 58°</h3><p>It rises from left to right and passes through the center of the zero.</p></div>
     <div><h3>Void left, Ember right</h3><p>Text goes on the Void side. Nothing is set on top of the cut.</p></div>
-    <div><h3>Covers only</h3><p>Site opening, proposal cover, social images. Inside pages stay plain.</p></div>
+    <div><h3>Covers and the app icon</h3><p>Site opening, proposal cover, social images, phone icon. Inside pages stay plain.</p></div>
   </div>
 </div></section>
 

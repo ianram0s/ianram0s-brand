@@ -4,7 +4,7 @@ The visual identity of [Ian Ramos](https://github.com/ianram0s), software engine
 
 <p><img src="skills/ianram0s-brand/assets/social/og-image.png" alt="The i0 mark on a page cut at 58 degrees" width="720"></p>
 
-The mark reads **i0** and **10**. A square dot turns the 1 into the i of Ian, and a 58° cut slashes the zero, the way code fonts do.
+The mark reads **10** and **i0**. A square dot turns the 1 into the i of Ian, and a 58° cut slashes the zero, the way code fonts do. The name starts with the same dotted 1.
 
 ## What is here
 

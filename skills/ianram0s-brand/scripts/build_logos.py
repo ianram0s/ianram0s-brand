@@ -121,12 +121,12 @@ def one(height, arm=26, stroke=STROKE):
     return union(stem, polygon([(0, -height), (stroke / 2, -height), (stroke / 2, thick - height), (0, thick - height), (-arm, thick + drop - height), (-arm, drop - height)]))
 
 
-def symbol(small=False):
-    """i0. The small drawing (under 32 px) drops the arm and opens the gaps."""
-    zero = cut_zero(stroke=34, shift=5, gap=15) if small else cut_zero()
+def symbol():
+    """The 10, which also reads i0. One drawing for every size."""
+    zero = cut_zero()
     height = bounds(zero)[3]
-    stroke, dot, gap, space = (34, 34, 17, 18) if small else (STROKE, 33, 11, 16)
-    i = [(one(height - dot - gap, 0 if small else 26, stroke), "ink"), (rect(0, -height, stroke, dot), "accent")]
+    dot, gap, space = 33, 11, 16
+    i = [(one(height - dot - gap, 26, STROKE), "ink"), (rect(0, -height, STROKE, dot), "accent")]
     return origin(i + place(zero, bounds(i)[2] + space, -height))
 
 
@@ -157,16 +157,15 @@ def glyphs(text, size=200, track=-0.03):
     return out
 
 
-def wordmark(dotted_one=False):
-    """ianram0s: accent dot on the i, cut zero. dotted_one is the special variation."""
+def wordmark():
+    """ianram0s: the i is the dotted 1 of the symbol, and the zero is cut."""
     g = glyphs("ianram0s")
     x0, y0, x1, y1 = g[0].bounds
     split = y0 + (x1 - x0) * 1.12
     dot = intersect(g[0], rect(x0 - 5, y0 - 5, 99, split - y0 + 5))
     body = subtract(g[0], rect(x0 - 5, y0 - 5, 99, split - y0 + 5))
-    if dotted_one:
-        b, k = body.bounds, (x1 - x0) / STROKE
-        body = move(one((b[3] - b[1]) / k), x0, b[3], k)
+    b, k = body.bounds, (x1 - x0) / STROKE
+    body = move(one((b[3] - b[1]) / k), x0, b[3], k)
     z = g[6].bounds
     zero = cut_zero((z[2] - z[0]) * 1.04, (z[3] - z[1]) * 0.985, (z[2] - z[0]) * 0.255, 5, 6.5)
     zb = bounds(zero)
@@ -213,27 +212,25 @@ def svg(shape, colors, title="ianram0s"):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.2f} {h:.2f}" role="img" aria-label="{title}">{paths(shape, colors)}</svg>\n'
 
 
-def tile(size, bg, colors, share, radius=0, shape=None):
+def tile(size, bg, colors, share):
     """The symbol centered on a square; share = its width against the square."""
-    shape = shape or symbol()
+    shape = symbol()
     _, _, w, h = bounds(shape)
     k = size * share / w
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}"><rect width="{size}" height="{size}" rx="{radius}" fill="{bg}"/>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {size} {size}"><rect width="{size}" height="{size}" rx="0" fill="{bg}"/>'
         f"{paths(place(shape, (size - w * k) / 2, (size - h * k) / 2, k), colors)}</svg>\n"
     )
 
 
 def favicon():
-    """Transparent, and the ink follows the browser theme."""
-    shape = symbol(small=True)
+    """The symbol on a transparent square. The ink follows the browser theme."""
+    shape = symbol()
     _, _, w, h = bounds(shape)
-    side = max(w, h)
-    shape = place(shape, (side - w) / 2, (side - h) / 2)
     ink, accent = "".join(d(p) for p, r in shape if r == "ink"), "".join(d(p) for p, r in shape if r == "accent")
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {side:.2f} {side:.2f}"><style>.i{{fill:{VOID}}}@media(prefers-color-scheme:dark){{.i{{fill:{FROST}}}}}</style>'
-        f'<path class="i" d="{ink}"/><path fill="{EMBER}" d="{accent}"/></svg>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {(h - w) / 2:.2f} {w:.2f} {w:.2f}"><style>@media(prefers-color-scheme:dark){{.i{{fill:{FROST}}}}}</style>'
+        f'<path class="i" fill="{VOID}" d="{ink}"/><path fill="{EMBER}" d="{accent}"/></svg>\n'
     )
 
 
@@ -321,17 +318,17 @@ def build_svgs():
     sets = {
         "logo/ianram0s": (wordmark(), "ianram0s"),
         "symbol/i0": (symbol(), "i0"),
-        "symbol/i0-small": (symbol(small=True), "i0"),
         "lockup/ian-ramos-horizontal": (horizontal(), "Ian Ramos"),
         "lockup/ian-ramos-stacked": (stacked(), "Ian Ramos"),
-        "special/ianram0s-dotted-1": (wordmark(dotted_one=True), "ianram0s"),
     }
     for name, (shape, title) in sets.items():
         for variant, colors in COLORS.items():
             write(f"{name}-{variant}.svg", svg(shape, colors, title))
     dark = dict(ink=VOID, accent=VOID)
     write("icons/favicon.svg", favicon())
-    write("icons/app-icon.svg", tile(512, EMBER, dark, 0.60))
+    square = page_cut(1080, 1080, 760, 110, 200)
+    write("cut/cut-square.svg", square)
+    write("icons/app-icon.svg", square)
     write("icons/avatar.svg", tile(1024, VOID, COLORS["on-dark"], 0.56))
     write("icons/avatar-ember.svg", tile(1024, EMBER, dark, 0.56))
     write("motion/i0-build-on-dark.svg", animated("on-dark"))
@@ -341,9 +338,8 @@ def build_svgs():
     write("guide/clear-space-symbol.svg", clear_space(symbol()))
     write("guide/clear-space-name.svg", clear_space(wordmark()))
     write("cut/cut-a4.svg", page_cut(794, 1123, 600, 72, 500))
-    write("cut/cut-square.svg", page_cut(1080, 1080, 760, 110, 200))
-    write("social/og-image.svg", page_cut(1200, 630, 500, 330, 110, (64, 56, 230)))
-    write("social/linkedin-banner.svg", page_cut(1584, 396, 320, 800, 50, (64, 52, 260)))
+    write("social/og-image.svg", page_cut(1200, 630, 500, 330, 110, (64, 56, 235.5)))
+    write("social/linkedin-banner.svg", page_cut(1584, 396, 320, 800, 50, (64, 52, 266)))
     return sets
 
 
@@ -352,8 +348,6 @@ def build_pngs(sets):
 
     jobs = []
     for name, (shape, _) in sets.items():
-        if name.endswith("small"):
-            continue
         _, _, w, h = bounds(shape)
         width = 1024 if name.startswith("symbol") else 1600
         for variant in COLORS:
@@ -370,9 +364,8 @@ def build_pngs(sets):
             render.png(page, ASSETS / out, w, h)
 
         def ico(size):
-            r = max(2, round(size * 0.16))
             page, out = pathlib.Path(tmp) / f"ico{size}.html", pathlib.Path(tmp) / f"ico{size}.png"
-            page.write_text(f'<body style="margin:0">{tile(size, VOID, COLORS["on-dark"], 0.8, r, symbol(small=True) if size < 32 else None)}'.replace("<svg ", '<svg style="display:block" '))
+            page.write_text(f'<body style="margin:0"><img src="{(ASSETS / "icons/favicon.svg").as_uri()}" style="display:block;width:{size}px;height:{size}px">')
             render.png(page, out, size, size)
             return Image.open(out).convert("RGBA")
 

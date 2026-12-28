@@ -5,7 +5,9 @@ description: The visual identity of ianram0s, Ian Ramos's personal brand (ianram
 
 # ianram0s brand
 
-Dark, precise, one warm signal. The mark is **i0**, which also reads **10**: a square dot turns the 1 into the i of Ian, and a 58° cut slashes the zero.
+Dark, precise, one warm signal. The mark is a **10** that also reads **i0**: a square dot turns the 1 into the i of Ian, and a 58° cut slashes the zero. The name, **ianram0s**, starts with the same dotted 1.
+
+These two are the standard everywhere, starting with ianram0s.dev: the name in headers, and the 10 as the icon.
 
 Paths below are relative to this folder. Open `guide.html` in a browser to see everything applied.
 
@@ -13,10 +15,9 @@ Paths below are relative to this folder. Open `guide.html` in a browser to see e
 guide.html          the visual manual
 tokens/             tokens.json (source), tokens.css, tailwind.css (Tailwind 4)
 templates/          proposal.en.html, proposal.pt-BR.html, document.css, sample PDFs
-assets/logo/        ianram0s, the main logo
-assets/symbol/      i0 and i0-small
+assets/logo/        ianram0s with the dotted 1, the main logo
+assets/symbol/      the 10 (files named i0)
 assets/lockup/      symbol with "Ian Ramos", horizontal and stacked
-assets/special/     the name with the dotted 1, for one-off pieces only
 assets/icons/       favicon, app icons, avatars
 assets/social/      link preview (1200x630), LinkedIn banner (1584x396)
 assets/cut/         the cut page as a background: 16x9, A4, square
@@ -31,13 +32,12 @@ scripts/            rebuild logos and tokens, render PDF and PNG
 | Where | File |
 | --- | --- |
 | Site or document header, covers | `assets/logo/ianram0s-*.svg` |
-| Avatar, app icon, stamp, or the name is already on screen | `assets/symbol/i0-*.svg` |
-| Symbol under 32 px wide | `assets/symbol/i0-small-*.svg` |
+| Avatar, stamp, or the name is already on screen | `assets/symbol/i0-*.svg` |
 | The person matters more than the handle: contract, signature, talk | `assets/lockup/ian-ramos-horizontal-*.svg` |
 | The same, in a square or narrow space | `assets/lockup/ian-ramos-stacked-*.svg` |
-| Website icons | `assets/icons/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` |
+| Browser tab: the 10 without a background | `assets/icons/favicon.svg`, `favicon.ico` |
+| Phone and app icon: the 10 on the cut page | `assets/icons/apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `app-icon.svg` |
 | Profile photo slot | `assets/icons/avatar.png`, or `avatar-ember.png` |
-| Launch, sticker, shirt, and only when Ian asks for it | `assets/special/ianram0s-dotted-1-*.svg` |
 
 Each logo comes in four endings: `-on-dark`, `-on-light`, `-white`, `-black`. On Ember use `-black`.
 
@@ -47,7 +47,7 @@ Each logo comes in four endings: `-on-dark`, `-on-light`, `-white`, `-black`. On
 - `.dev` is never part of the logo. Write the address in text: ianram0s.dev.
 - The symbol pairs with "Ian Ramos", never with the name "ianram0s": that would say it twice.
 - Free space: two dots on every side, using the dot of the logo being placed.
-- Smallest sizes: name 88 px or 22 mm wide, full symbol 32 px, small symbol 16 px.
+- Smallest sizes: name 88 px or 22 mm wide, symbol 16 px.
 - Backgrounds: Void, Slate, paper, white or Ember. No photos, gradients or mid-tones.
 
 ## Color
@@ -78,7 +78,7 @@ Load `tokens/tokens.css` and use the `--i0-*` variables. Dark is the default. `d
 ## Shape and the cut
 
 - Radius: 6 px on buttons and fields, 10 px on cards. Flat surfaces with a 1 px line, no shadows, no gradients, no glow.
-- **The cut** is the brand's signature: the whole page is sliced at 58° through a giant zero, Void on the left, Ember on the right. Use the files in `assets/cut/`. Covers only, once per piece, with text on the Void side and nothing on top of the cut.
+- **The cut** is the brand's signature: the whole page is sliced at 58° through a giant zero, Void on the left, Ember on the right. Use the files in `assets/cut/`. Covers and the app icon only, once per piece, with text on the Void side and nothing on top of the cut.
 - Any other diagonal is also 58°, rising to the right.
 - `assets/motion/` plays once, on a first load. Never loop it.
 
