@@ -19,6 +19,10 @@ Everything lives in [`skills/ianram0s-brand`](skills/ianram0s-brand), packaged a
 | `templates/` | A4 proposal in English and Portuguese |
 | `scripts/` | The Python that draws the logos and builds the tokens |
 
+## In Claude Code
+
+[`mod/ianram0s-spinner`](mod/ianram0s-spinner) puts the brand on Claude Code's spinner. `mod/mod.json` holds its words and colors, and `python3 mod/build.py` rebuilds it.
+
 ## Rebuild
 
 ```sh

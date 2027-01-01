@@ -1,0 +1,206 @@
+<title>ianram0s spinner, live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: two simulated windows side by side (Ghostty and the desktop app Code tab), controls above each. One look on purpose: a graphite desk so both windows read. */
+  :root {
+    --desk: #15191D;
+    --desk-fg: #DCE3E9;
+    --desk-muted: #8794A0;
+    --edge: #2A3239;
+    --accent: #46A0D0;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* terminal window */
+    --term-bg: #0E1418; --term-fg: #D5DDE3; --term-dim: #7C8891; --term-red: #E5697A; --term-rule: #3A444C;
+    /* desktop app, light and dark */
+    --app-bg: #FAF9F7; --app-fg: #1F2328; --app-muted: #7A8088; --app-bubble: #EFEDE8; --app-edge: #E2DFD8;
+    color-scheme: dark;
+  }
+  body { background: var(--desk); color: var(--desk-fg); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding-inline: 20px; padding-block: 36px 56px; display: grid; gap: 28px; }
+  header { display: grid; gap: 8px; }
+  h1 { margin: 0; font: 600 clamp(22px, 3vw, 30px) var(--sans); letter-spacing: -0.01em; text-wrap: balance; }
+  header p { margin: 0; color: var(--desk-muted); max-width: 70ch; }
+  .stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 22px; align-items: start; }
+  figure { margin: 0; display: grid; gap: 12px; min-width: 0; }
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  figcaption b { font: 600 12px var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--desk-muted); }
+  .controls { display: flex; gap: 6px; flex-wrap: wrap; }
+  button {
+    font: 500 12px var(--sans); color: var(--desk-fg); background: transparent; border: 1px solid var(--edge);
+    border-radius: 999px; padding: 4px 11px; cursor: pointer;
+  }
+  button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #06131C; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .note { margin: 0; font-size: 13px; color: var(--desk-muted); max-width: 62ch; }
+
+  /* ── window chrome ── */
+  .win { border-radius: 10px; overflow: hidden; border: 1px solid var(--edge); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+  .bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .bar span.t { margin-left: 8px; font: 12px var(--sans); }
+
+  /* ── terminal ── */
+  .term { background: var(--term-bg); color: var(--term-fg); }
+  .term .bar { background: #1A2127; color: var(--term-dim); }
+  .screen { font-family: var(--mono); font-size: 14px; padding: 14px 16px 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; overflow: hidden; }
+  .line { display: flex; align-items: center; white-space: pre; min-height: 1.3em; line-height: 1.3; min-width: 0; overflow: hidden; }
+  .line .grow { flex: 1; }
+  .cell { display: inline-block; line-height: 1; font-size: 15px; }
+  .rule { border-top: 1px solid var(--term-rule); }
+  .prompt-row { color: var(--term-fg); }
+  .caret { display: inline-block; width: .6em; height: 1.1em; background: #B7BFF0; vertical-align: -0.2em; }
+  .hint { color: var(--term-dim); font-size: 13px; display: block; text-overflow: ellipsis; }
+  .hint .red { color: var(--term-red); }
+  .logo-png { height: 1.15em; width: auto; display: block; }
+  .muted { color: var(--term-dim); }
+  .history { color: var(--term-dim); font-size: 13px; }
+
+  /* ── desktop app ── */
+  .app { background: var(--app-bg); color: var(--app-fg); }
+  .app.dark { --app-bg: #1E1F22; --app-fg: #E6E7EA; --app-muted: #9097A0; --app-bubble: #2A2C30; --app-edge: #34373C; }
+  .app .bar { background: var(--app-bg); border-bottom: 1px solid var(--app-edge); color: var(--app-muted); }
+  .chat { padding: 18px 20px 20px; display: grid; gap: 14px; font-family: var(--sans); font-size: 14px; }
+  .bubble { justify-self: end; background: var(--app-bubble); border-radius: 14px; padding: 8px 13px; max-width: 80%; }
+  .reply { color: var(--app-fg); max-width: 62ch; }
+  .reply code { font-family: var(--mono); font-size: 12.5px; background: var(--app-bubble); padding: 1px 5px; border-radius: 4px; }
+  .turn { display: flex; align-items: center; gap: 6px; font-size: 13.5px; }
+  .turn .w { font-weight: 700; color: #EB430F; }
+  .turn .t { color: var(--app-muted); }
+  .app .bm-light { display: none !important; } .app .bm-color { display: inline !important; }
+  .app.dark .bm-light { display: inline !important; } .app.dark .bm-color { display: none !important; }
+  .composer { border: 1px solid var(--app-edge); border-radius: 12px; padding: 11px 13px; color: var(--app-muted); font-size: 13.5px; }
+  /* capture mode (#terminal, #desktop-light, #desktop-dark): only that window, for the README GIFs */
+  .capture header, .capture figcaption, .capture .note, .capture figure.off { display: none; }
+  .capture .wrap { max-width: 760px; padding-block: 22px; }
+  .capture .stage { grid-template-columns: minmax(0, 1fr); }
+  @media (prefers-reduced-motion: reduce) { .note.rm { display: block; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>ianram0s spinner, live</h1>
+    <p>How Claude Code looks with the ianram0s brand while it works, in the terminal and the desktop app. Same colors, words and logos as the mod; only the font differs, since this is a browser.</p>
+  </header>
+
+  <div class="stage">
+    <figure>
+      <figcaption>
+        <b>Terminal · Ghostty</b>
+        <span class="controls">
+          <button type="button" id="t-direct" aria-pressed="true">Ghostty, direct</button>
+          <button type="button" id="t-herdr" aria-pressed="false">Inside herdr</button>
+          
+        </span>
+      </figcaption>
+      <div class="win term">
+        <div class="bar"><i class="dot" style="background:#FF5F57"></i><i class="dot" style="background:#FEBC2E"></i><i class="dot" style="background:#28C840"></i><span class="t">claude — ~/ianram0s</span></div>
+        <div class="screen">
+          <div class="line history">⏺ Read <span style="color:var(--term-fg)">src/app.ts</span> and ran the tests (24 pass).</div>
+          <div class="line" id="t-spin"></div>
+          <div class="rule"></div>
+          <div class="line prompt-row">❯ <span class="caret"></span></div>
+          <div class="rule"></div>
+          <div class="line hint" id="t-hint"></div>
+        </div>
+      </div>
+      <p class="note" id="t-note"></p>
+    </figure>
+
+    <figure>
+      <figcaption>
+        <b>Desktop app · Code tab</b>
+        <span class="controls">
+          <button type="button" id="a-light" aria-pressed="true">Light theme</button>
+          <button type="button" id="a-dark" aria-pressed="false">Dark theme</button>
+        </span>
+      </figcaption>
+      <div class="win app" id="app">
+        <div class="bar"><i class="dot" style="background:#FF5F57"></i><i class="dot" style="background:#FEBC2E"></i><i class="dot" style="background:#28C840"></i><span class="t">Code · ianram0s</span></div>
+        <div class="chat">
+          <div class="bubble">Run the tests and tell me if they pass</div>
+          <div class="reply">Read <code>src/app.ts</code>, running <code>npm test</code> now.</div>
+          <div class="turn"><span id="a-mark"><svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 178.58 161.87" role="img" aria-label="i0"><style>.bm-light{display:none}@media (prefers-color-scheme: dark){.bm-light{display:inline}.bm-color{display:none}}</style><g class="bm-color"><path fill="#0B0C0E" d="M26 44H58V161.87H26V80.69L0 122.3V85.61ZM130 0C142.9 0 154.78 4.36 164.25 11.69L147.09 39.15C142.74 34.74 136.69 32 130 32C116.75 32 106 42.75 106 56V94C106 96.98 106.54 99.83 107.53 102.46L88.99 132.14C79.69 122.14 74 108.73 74 94V56C74 25.07 99.07 0 130 0Z"/><path fill="#EB430F" d="M26 0H58V33H26V0ZM88.33 150.18 105.49 122.72C109.84 127.14 115.89 129.87 122.58 129.87C135.84 129.87 146.58 119.13 146.58 105.87V67.87C146.58 64.89 146.04 62.04 145.05 59.41L163.59 29.74C172.89 39.74 178.58 53.14 178.58 67.87V105.87C178.58 136.8 153.51 161.87 122.58 161.87C109.68 161.87 97.8 157.51 88.33 150.18Z"/></g><svg class="bm-light" x="0" y="0" height="161.87" viewBox="0 0 178.58 161.87"><path fill="#F3F4F4" d="M26 44H58V161.87H26V80.69L0 122.3V85.61ZM130 0C142.9 0 154.78 4.36 164.25 11.69L147.09 39.15C142.74 34.74 136.69 32 130 32C116.75 32 106 42.75 106 56V94C106 96.98 106.54 99.83 107.53 102.46L88.99 132.14C79.69 122.14 74 108.73 74 94V56C74 25.07 99.07 0 130 0Z"/><path fill="#FF5C2E" d="M26 0H58V33H26V0ZM88.33 150.18 105.49 122.72C109.84 127.14 115.89 129.87 122.58 129.87C135.84 129.87 146.58 119.13 146.58 105.87V67.87C146.58 64.89 146.04 62.04 145.05 59.41L163.59 29.74C172.89 39.74 178.58 53.14 178.58 67.87V105.87C178.58 136.8 153.51 161.87 122.58 161.87C109.68 161.87 97.8 157.51 88.33 150.18Z"/></svg></svg></span><span class="w" id="a-word">Building</span><span class="t" id="a-time">… 3s</span></div>
+          <div class="composer">Reply to Claude…</div>
+        </div>
+      </div>
+      <p class="note">The logo stays still. The word is one color, readable on both themes.</p>
+    </figure>
+  </div>
+</div>
+
+<script>
+// 1:1 port of the mod's hooks/spinner.ts
+const STOPS = ["#38140A", "#662512", "#A63C1E", "#FF5C2E", "#FF805C", "#FFAE96", "#FFDED5", "#FFFFFF"];
+const BASE = 3;
+const tone = i => STOPS[Math.max(0, Math.min(STOPS.length - 1, i))];
+const lit = d => tone(Math.max(BASE, STOPS.length - 1 - Math.round(d * 1.4)));
+const HOLE_MS = 150;
+const glintPos = (len, frame) => (Math.floor(frame * 1.5) % (len + 3 + 10)) - 5;
+function square(now, pos) {
+  const hole = Math.floor(now / HOLE_MS) % 4;
+  const cube = (x, y) => lit(Math.abs(x - 3 + 0.5 * y - pos));
+  const column = (x, up, down) => {
+    if (hole === up) return { ch: '▄', color: cube(x, 1) };
+    if (hole === down) return { ch: '▀', color: cube(x, 0) };
+    return { ch: '▀', color: cube(x, 0), bg: cube(x, 1) };
+  };
+  return [column(0, 0, 3), column(1, 1, 2)];
+}
+const shimmerAt = (text, pos) => [...text].map((ch, i) => ({ ch, color: lit(Math.abs(i - pos)) }));
+const WORDS = ["Building", "Digging in", "Checking", "Working", "Writing", "Putting it together", "Wrapping up", "Thinking", "Weighing options", "Connecting dots", "Planning"];
+const PNG = 'data:image/png;base64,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';
+
+const cell = c => `<span class="cell" style="color:${c.color}${c.bg ? `;background:${c.bg}` : ''}">${c.ch}</span>`;
+const state = { herdr: false, rec: false };
+const t0 = performance.now();
+const tSpin = document.getElementById('t-spin'), tHint = document.getElementById('t-hint'), tNote = document.getElementById('t-note');
+const aWord = document.getElementById('a-word'), aTime = document.getElementById('a-time');
+
+function hintLine() {
+  const base = `-- INSERT -- <span class="red">⏵⏵ bypass permissions on</span> (shift+tab to cycle)`;
+  return base;
+}
+function notes() {
+  tNote.textContent = state.herdr
+    ? 'Inside herdr, tmux or zellij images don\'t pass through: the logo on the right is hidden. Square and word stay.'
+    : 'In Ghostty or kitty run directly, the logo sits at the right edge of the spinner row.';
+}
+
+let last = -1;
+function tick() {
+  const now = performance.now() - t0;
+  const frame = Math.floor(now / 100);
+  if (frame !== last) {
+    last = frame;
+    const word = WORDS[Math.floor(now / 3500) % WORDS.length];
+    const pos = glintPos([...word].length, frame);
+    const secs = Math.floor(now / 1000) % 90;
+    const logo = state.herdr || !PNG ? '' : `<span class="grow"></span><img class="logo-png" src="${PNG}" alt="ianram0s">`;
+    tSpin.innerHTML = square(now, pos).map(cell).join('') + '<span>&nbsp;</span>' + shimmerAt(word, pos - 3).map(c => `<span style="color:${c.color};font-weight:700">${c.ch}</span>`).join('') + `<span class="muted">… ${secs}s</span>` + logo;
+    if (frame % 10 === 0) { aWord.textContent = word; aTime.textContent = `… ${secs}s`; }
+  }
+  requestAnimationFrame(tick);
+}
+
+function press(on, off) { on.setAttribute('aria-pressed', 'true'); off.setAttribute('aria-pressed', 'false'); }
+const bD = document.getElementById('t-direct'), bH = document.getElementById('t-herdr');
+bD.addEventListener('click', () => { state.herdr = false; press(bD, bH); notes(); last = -1; });
+bH.addEventListener('click', () => { state.herdr = true; press(bH, bD); notes(); last = -1; });
+const app = document.getElementById('app'), aL = document.getElementById('a-light'), aD = document.getElementById('a-dark');
+aL.addEventListener('click', () => { app.classList.remove('dark'); press(aL, aD); });
+aD.addEventListener('click', () => { app.classList.add('dark'); press(aD, aL); });
+
+const mode = location.hash.slice(1);
+if (mode) {
+  document.documentElement.classList.add('capture');
+  const [term, desk] = document.querySelectorAll('figure');
+  if (mode === 'terminal') desk.classList.add('off'); else term.classList.add('off');
+  if (mode === 'desktop-dark') app.classList.add('dark');
+}
+tHint.innerHTML = hintLine();
+notes();
+requestAnimationFrame(tick);
+</script>
