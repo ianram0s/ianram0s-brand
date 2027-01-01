@@ -1,0 +1,14 @@
+{
+  "name": "ianram0s",
+  "owner": {
+    "name": "Ian Ramos"
+  },
+  "plugins": [
+    {
+      "name": "ianram0s-spinner",
+      "source": "./mod/ianram0s-spinner",
+      "description": "ianram0s brand spinner for Claude Code (terminal and desktop app)"
+    }
+  ],
+  "description": "The ianram0s brand in Claude Code"
+}
